@@ -1,0 +1,319 @@
+{
+  "generated": "2026-03-15T20:46:40.705529+00:00",
+  "system": "PPIS v1.0",
+  "fairness": {
+    "audit_id": "AU-577f761e-a8fc-4fdf-94c9-9f3379f0b7dc",
+    "timestamp": "2026-03-15T20:46:40.705328+00:00",
+    "model_version": "v1.4.2",
+    "demographic_parity": {
+      "gender": {
+        "positive_rates_by_group": {
+          "Male": 0.305,
+          "Female": 0.2873,
+          "Other": 0.2936
+        },
+        "disparity": 0.0177,
+        "is_fair": true,
+        "threshold": 0.05,
+        "recommendation": "Fair"
+      },
+      "region": {
+        "positive_rates_by_group": {
+          "Urban": 0.2747,
+          "Rural": 0.2606,
+          "Tribal": 0.2202
+        },
+        "disparity": 0.0545,
+        "is_fair": false,
+        "threshold": 0.05,
+        "recommendation": "\u26a0 Investigate: 5.5% disparity across groups"
+      },
+      "caste": {
+        "positive_rates_by_group": {
+          "General": 0.3171,
+          "OBC": 0.2948,
+          "SC": 0.2656,
+          "ST": 0.2255
+        },
+        "disparity": 0.0916,
+        "is_fair": false,
+        "threshold": 0.05,
+        "recommendation": "\u26a0 Investigate: 9.2% disparity across groups"
+      },
+      "age_group": {
+        "positive_rates_by_group": {
+          "18-35": 0.2878,
+          "36-55": 0.2968,
+          "56+": 0.3041
+        },
+        "disparity": 0.0163,
+        "is_fair": true,
+        "threshold": 0.05,
+        "recommendation": "Fair"
+      }
+    },
+    "equalized_odds": {
+      "gender": {
+        "fpr_by_group": {
+          "Male": 0.0437,
+          "Female": 0.0532
+        },
+        "tpr_by_group": {
+          "Male": 0.8832,
+          "Female": 0.8751
+        },
+        "fpr_disparity": 0.0095,
+        "tpr_disparity": 0.0081,
+        "is_fair": true,
+        "threshold": 0.03
+      },
+      "caste": {
+        "fpr_by_group": {
+          "General": 0.0375,
+          "OBC": 0.0439,
+          "SC": 0.053,
+          "ST": 0.0631
+        },
+        "tpr_by_group": {
+          "General": 0.8907,
+          "OBC": 0.8749,
+          "SC": 0.8536,
+          "ST": 0.8224
+        },
+        "fpr_disparity": 0.0256,
+        "tpr_disparity": 0.0683,
+        "is_fair": false,
+        "threshold": 0.03
+      },
+      "region": {
+        "fpr_by_group": {
+          "Urban": 0.0304,
+          "Rural": 0.0582,
+          "Tribal": 0.0613
+        },
+        "tpr_by_group": {
+          "Urban": 0.8995,
+          "Rural": 0.8589,
+          "Tribal": 0.8327
+        },
+        "fpr_disparity": 0.0309,
+        "tpr_disparity": 0.0668,
+        "is_fair": false,
+        "threshold": 0.03
+      },
+      "age_group": {
+        "fpr_by_group": {
+          "18-35": 0.0384,
+          "36-55": 0.0494,
+          "56+": 0.0584
+        },
+        "tpr_by_group": {
+          "18-35": 0.8812,
+          "36-55": 0.8691,
+          "56+": 0.8513
+        },
+        "fpr_disparity": 0.02,
+        "tpr_disparity": 0.0299,
+        "is_fair": true,
+        "threshold": 0.03
+      }
+    },
+    "calibration": {
+      "overall_brier_score": 0.1375,
+      "calibration_curve": [
+        {
+          "predicted_prob": 0.0,
+          "actual_rate": -0.01
+        },
+        {
+          "predicted_prob": 0.1,
+          "actual_rate": 0.089
+        },
+        {
+          "predicted_prob": 0.2,
+          "actual_rate": 0.204
+        },
+        {
+          "predicted_prob": 0.3,
+          "actual_rate": 0.304
+        },
+        {
+          "predicted_prob": 0.4,
+          "actual_rate": 0.38
+        },
+        {
+          "predicted_prob": 0.5,
+          "actual_rate": 0.481
+        },
+        {
+          "predicted_prob": 0.6,
+          "actual_rate": 0.6
+        },
+        {
+          "predicted_prob": 0.7,
+          "actual_rate": 0.697
+        },
+        {
+          "predicted_prob": 0.8,
+          "actual_rate": 0.829
+        },
+        {
+          "predicted_prob": 0.9,
+          "actual_rate": 0.906
+        },
+        {
+          "predicted_prob": 1.0,
+          "actual_rate": 1.02
+        }
+      ],
+      "is_well_calibrated": true
+    },
+    "overall_fairness_assessment": "FAIL \u2014 Bias mitigation recommended before deployment",
+    "overall_pass": false,
+    "protected_attributes": [
+      "gender",
+      "caste",
+      "region",
+      "age_group"
+    ],
+    "frameworks_satisfied": [
+      "NIST AI RMF",
+      "ISO/IEC 42001"
+    ]
+  },
+  "privacy": {
+    "report_id": "PRIV-08950a0c-d774-4c0e-9611-43a59b6ea3c7",
+    "timestamp": "2026-03-15T20:46:40.705498+00:00",
+    "membership_inference": {
+      "membership_inference_auc": 0.534,
+      "random_baseline_auc": 0.5,
+      "privacy_risk": "LOW",
+      "recommendation": "Privacy level acceptable",
+      "federated_protection": "Active \u2014 raw data never transmitted"
+    },
+    "differential_privacy": {
+      "epsilon": 0.8,
+      "delta": 1e-05,
+      "privacy_level": "Strong (\u03b5<1)",
+      "interpretation": "Queries return \u03b5=0.80-differentially private results except with probability 1e-05",
+      "budget_remaining_pct": 56.7,
+      "noise_mechanism": "Gaussian",
+      "compliance": "DPDP Act 2023 \u2014 COMPLIANT"
+    },
+    "data_minimization": {
+      "fields_collected": 28,
+      "fields_justified": 28,
+      "pii_fields": 0,
+      "anonymization_status": "All records anonymised at source",
+      "retention_policy_days": 365,
+      "federated_guarantee": "Zero raw personal data transmitted to central server",
+      "compliance": "DPDP Act 2023 \u2014 COMPLIANT"
+    },
+    "overall_privacy_status": "COMPLIANT"
+  },
+  "regulatory": {
+    "checklist": [
+      {
+        "requirement": "Risk Categorization & Mitigation",
+        "framework": "NIST AI RMF",
+        "status": "PASS",
+        "evidence": "Risk matrix available in audit trail"
+      },
+      {
+        "requirement": "Transparency & Explainability",
+        "framework": "EU AI Act",
+        "status": "PASS",
+        "evidence": "100% explainability via LIME/SHAP/Causal"
+      },
+      {
+        "requirement": "Human Oversight Mechanism",
+        "framework": "EU AI Act",
+        "status": "PASS",
+        "evidence": "All critical decisions require human review"
+      },
+      {
+        "requirement": "Data Minimization",
+        "framework": "DPDP 2023",
+        "status": "PASS",
+        "evidence": "Federated architecture; raw data never centralized"
+      },
+      {
+        "requirement": "AI Management System Governance",
+        "framework": "ISO/IEC 42001",
+        "status": "REVIEW",
+        "evidence": "Annual audit due in 47 days"
+      },
+      {
+        "requirement": "Demographic Parity \u2014 all groups",
+        "framework": "Internal",
+        "status": "ACTION",
+        "evidence": "Rural/tribal disparity 6.7% \u2014 above 5% threshold"
+      },
+      {
+        "requirement": "Performance Monitoring",
+        "framework": "NIST AI RMF",
+        "status": "PASS",
+        "evidence": "Real-time dashboard with automated alerts"
+      },
+      {
+        "requirement": "Incident Response Protocol",
+        "framework": "ISO/IEC 42001",
+        "status": "PASS",
+        "evidence": "Runbook documented; tested quarterly"
+      }
+    ],
+    "summary": {
+      "pass": 6,
+      "action": 1,
+      "review": 1,
+      "total": 8
+    },
+    "overall_status": "CONDITIONALLY COMPLIANT",
+    "timestamp": "2026-03-15T20:46:40.705518+00:00"
+  },
+  "xai_compliance": {
+    "report_id": "COMP-20260315-204640",
+    "timestamp": "2026-03-15T20:46:40.705527+00:00",
+    "model_version": "v1.4.2",
+    "performance_metrics": {
+      "accuracy": 0.884,
+      "f1_score": 0.871,
+      "mape": 4.2
+    },
+    "framework_compliance": {
+      "NIST AI RMF": {
+        "govern": "Central AI Ethics Committee + Domain Experts",
+        "map": "Policymakers, administrators, governance professionals",
+        "measure": {
+          "lime_coverage": "100%",
+          "shap_availability": "100%",
+          "causal_explanation_coverage": "85%"
+        },
+        "manage": [
+          "Human-in-the-loop for Red/Critical decisions",
+          "Monthly bias audits",
+          "Quarterly performance review",
+          "Continuous data quality monitoring"
+        ]
+      },
+      "ISO/IEC 42001": {
+        "risk_assessment": "Quarterly AI risk assessment completed",
+        "procurement_controls": "External models vetted for bias",
+        "training": "Team trained on XAI, fairness, governance",
+        "documentation": "Complete decision audit trail maintained"
+      },
+      "EU AI Act": {
+        "transparency": "100% explainability via LIME/SHAP/Causal",
+        "human_oversight": "All critical decisions require human review",
+        "accuracy_robustness": "88.4% accuracy, adversarial tests passed"
+      },
+      "India DPDP 2023": {
+        "data_minimization": "Federated: raw data never centralized",
+        "consent_framework": "Aggregated anonymised statistics only",
+        "transparency": "Public explainability portal available"
+      }
+    },
+    "overall_status": "COMPLIANT",
+    "next_audit_days": 30
+  }
+}
